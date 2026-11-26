@@ -1,5 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  compressHTML: true,
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: {
+      prefixDefaultLocale: false
+    }
+  },
+  prefetch: {
+    defaultStrategy: 'hover'
+  },
+  build: {
+    inlineStylesheets: 'always'
+  },
+  vite: {
+    build: {
+      cssMinify: true,
+      minify: 'esbuild'
+    }
+  }
+});

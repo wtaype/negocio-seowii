@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "inicio": { "label": "Home", "sub": "Web Universe" },
+    "catalogo": { "label": "Catalog", "sub": "Designs & Niches" },
+    "cotizar": { "label": "Quote", "sub": "Your Project" }
+  },
+  "util": {
+    "temaLuz": "Dark Mode",
+    "temaNoche": "Light Mode",
+    "idioma": "Language: EN",
+    "acerca": "About",
+    "mas": "More",
+    "colapsar": "Collapse",
+    "temaMovil": "Theme"
+  },
+  "acerca": {
+    "descripcion": "Showcase of ultra-fast Astro web designs, interactive QR previews, and direct project quoting for your business.",
+    "enlaces": {
+      "nosotros": "About Us",
+      "contacto": "Contact",
+      "feedback": "Feedback",
+      "privacidad": "Privacy",
+      "terminos": "Terms",
+      "cookies": "Cookies"
+    }
+  }
+}

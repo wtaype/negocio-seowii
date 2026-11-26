@@ -1,0 +1,38 @@
+---
+// src/pages/[...ruta].astro
+// ⭐ Enrutador único bilingüe — negocio.seowii.com
+import Principal from '@layouts/Principal.astro';
+import { app, slogan } from '@wii';
+import { LISTA_IDIOMAS, buildRuta, getCoreLang, type Idioma } from '@idioma';
+
+export function getStaticPaths() {
+  const modulos = [
+    { id: 'inicio', href: '/' },
+    { id: 'catalogo', href: '/catalogo' },
+    { id: 'cotizar', href: '/cotizar' }
+  ];
+
+  return modulos.flatMap(({ id, href }) =>
+    LISTA_IDIOMAS.map(({ code }) => ({
+      params: { ruta: buildRuta(href, code).replace(/^\//, '') || undefined },
+      props: { idioma: code as Idioma, modulo: id }
+    }))
+  );
+}
+
+const { idioma, modulo } = Astro.props;
+const t = getCoreLang(idioma);
+const label = t.nav?.[modulo]?.label || modulo;
+const titulo = `${app} — ${label}`;
+---
+
+<Principal idioma={idioma} titulo={titulo}>
+  <section class="dv-fase1-check">
+    <article class="dv-card-demo">
+      <span class="dv-badge">FASE 1 · BASE LISTA</span>
+      <h1>{app}</h1>
+      <p class="dv-sub">{slogan} · Ruta: <code>{modulo}</code> ({idioma.toUpperCase()})</p>
+      <p>Arquitectura limpia, <code>witema.css</code>, i18n ES/EN, Mobile Header + Bottom Nav y 0 CSS externos.</p>
+    </article>
+  </section>
+</Principal>

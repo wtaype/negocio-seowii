@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "inicio": { "label": "Inicio", "sub": "Universo Web" },
+    "catalogo": { "label": "Catálogo", "sub": "Diseños & Rubros" },
+    "cotizar": { "label": "Cotizar", "sub": "Tu Proyecto" }
+  },
+  "util": {
+    "temaLuz": "Tema Noche",
+    "temaNoche": "Tema Luz",
+    "idioma": "Idioma: ES",
+    "acerca": "Acerca",
+    "mas": "Más",
+    "colapsar": "Colapsar",
+    "temaMovil": "Tema"
+  },
+  "acerca": {
+    "descripcion": "Catálogo de diseños web ultrarrápidos en Astro, vistas previas interactivas con QR y cotización directa para tu negocio.",
+    "enlaces": {
+      "nosotros": "Nosotros",
+      "contacto": "Contacto",
+      "feedback": "Feedback",
+      "privacidad": "Privacidad",
+      "terminos": "Términos",
+      "cookies": "Cookies"
+    }
+  }
+}
