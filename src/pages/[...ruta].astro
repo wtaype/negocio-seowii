@@ -2,6 +2,7 @@
 // src/pages/[...ruta].astro
 // ⭐ Enrutador único bilingüe — negocio.seowii.com
 import Principal from '@layouts/Principal.astro';
+import GeneralPage from '@feature/general/GeneralPage.astro';
 import { app, slogan } from '@wii';
 import { LISTA_IDIOMAS, buildRuta, getCoreLang, type Idioma } from '@idioma';
 
@@ -20,19 +21,40 @@ export function getStaticPaths() {
   );
 }
 
+const PAGES: Record<string, any> = {
+  inicio: GeneralPage
+};
+
 const { idioma, modulo } = Astro.props;
 const t = getCoreLang(idioma);
 const label = t.nav?.[modulo]?.label || modulo;
 const titulo = `${app} — ${label}`;
+const Page = PAGES[modulo];
 ---
 
 <Principal idioma={idioma} titulo={titulo}>
-  <section class="dv-fase1-check">
-    <article class="dv-card-demo">
-      <span class="dv-badge">FASE 1 · BASE LISTA</span>
-      <h1>{app}</h1>
-      <p class="dv-sub">{slogan} · Ruta: <code>{modulo}</code> ({idioma.toUpperCase()})</p>
-      <p>Arquitectura limpia, <code>witema.css</code>, i18n ES/EN, Mobile Header + Bottom Nav y 0 CSS externos.</p>
-    </article>
-  </section>
+  {Page ? (
+    <div id="dvModuloRoot" data-modulo={modulo === 'inicio' ? 'general' : modulo} style="display:contents">
+      <Page idioma={idioma} />
+    </div>
+  ) : (
+    <section class="dv-fase1-check">
+      <article class="dv-card-demo">
+        <span class="dv-badge">PRÓXIMA FASE</span>
+        <h1>{label}</h1>
+        <p class="dv-sub">{slogan} · <code>/{modulo}</code></p>
+      </article>
+    </section>
+  )}
+
+  <script>
+    const scripts = import.meta.glob('../feature/*/*.js');
+    const cargarModulo = () => {
+      const mod = document.getElementById('dvModuloRoot')?.dataset.modulo;
+      const ruta = mod ? `../feature/${mod}/${mod}.js` : '';
+      if (ruta && scripts[ruta]) scripts[ruta]();
+    };
+    cargarModulo();
+    document.addEventListener('astro:page-load', cargarModulo);
+  </script>
 </Principal>

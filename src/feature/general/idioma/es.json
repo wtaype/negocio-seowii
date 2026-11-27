@@ -1,0 +1,57 @@
+{
+  "calc1": {
+    "title": "Descuentos, Precio Objetivo & IGV",
+    "sub": "3 calculadoras independientes en vivo, sin cambiar de pestaña",
+    "badge": "3 EN 1",
+    "r1": { "kicker": "CALCULAR", "tag": "Dscto %", "tagSub": "a precio", "l1": "Precio lista", "l2": "Descuento (%)", "resLbl": "PRECIO FINAL", "saves": "Ahorras" },
+    "r2": { "kicker": "CALCULAR", "tag": "Precio", "tagSub": "objetivo", "l1": "Precio original", "l2": "Precio objetivo", "resLbl": "DTO. NECESARIO", "saves": "Ahorras" },
+    "r3": { "kicker": "CALCULAR", "tag": "+ IGV", "tagSub": "18% Perú", "l1": "Valor neto (sin IGV)", "l2": "Unidades", "resLbl": "CON IGV (18%)", "igvLbl": "IGV" }
+  },
+  "calc2": {
+    "title": "Conversor USD · PEN · EUR",
+    "sub": "Cambio directo, inverso en Soles y meta neta + comisión",
+    "tasaPrefix": "TASA",
+    "r1": { "kicker": "CAMBIAR", "tag": "USD → S/", "tagSub": "directo", "l1": "En Dólares ($)", "l2": "Tipo cambio (S/)", "resLbl": "EN SOLES (PEN)" },
+    "r2": { "kicker": "CAMBIAR", "tag": "S/ → USD", "tagSub": "inverso", "l1": "En Soles (S/)", "l2": "Cambio aplicado", "resLbl": "EN DÓLARES (USD)" },
+    "r3": { "kicker": "COBRAR", "tag": "POS %", "tagSub": "neto meta", "l1": "Neto a recibir ($)", "l2": "Comisión POS (%)", "resLbl": "COBRAR CON POS" }
+  },
+  "suma": {
+    "title": "Suma Smart · Pegar desde Excel o WhatsApp",
+    "sub": "Pega números (positivos, negativos o con S//$) y obtén el desglose al instante",
+    "countSuffix": "NÚMEROS",
+    "placeholder": "Pega números línea por línea...\n1\n2\n3\n-3",
+    "btnSample": "Ejemplo Ventas",
+    "btnPos": "Solo +",
+    "btnSort": "Ordenar",
+    "btnClear": "Limpiar",
+    "totalLbl": "SUMA TOTAL NETA",
+    "plusLbl": "Positivos (+)",
+    "minusLbl": "Negativos (-)",
+    "avgLbl": "Promedio",
+    "igvLbl": "Total + 18% IGV",
+    "dtoLbl": "Total - 10% Dto",
+    "btnCopy": "Copiar Resumen",
+    "copiedMsg": "¡Resumen copiado!",
+    "copyTpl": "Suma Neta: {total} | Positivos: {plus} | Negativos: {minus} | +IGV: {igv}"
+  },
+  "tasas": {
+    "title": "Tasas Perú & POS",
+    "badge": "GUÍA",
+    "items": {
+      "igv18": "Régimen General / MYPE",
+      "igv10": "Restaurantes y Hoteles (Ley 31556)",
+      "yape": "Transferencia QR sin comisión",
+      "pos": "Pasarela Tarjeta (Niubiz / Culqi)",
+      "nrus": "Cuota mensual desde S/ 20"
+    }
+  },
+  "psico": {
+    "title": "Precios Psicológicos",
+    "badge": "MARKETING",
+    "placeholder": "Precio base...",
+    "g90": "Gancho .90",
+    "g99": "Gancho .99",
+    "ancla": "Ancla (+25%)",
+    "pack": "Pack x3 (-10%)"
+  }
+}

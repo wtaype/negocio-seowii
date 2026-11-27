@@ -1,0 +1,316 @@
+/* src/feature/general/general.css */
+/* Calculadoras Comerciales Pro · 100% tokens de witema.css Verde NYSE */
+
+.ng-gen-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+  padding-block: 0.8vh 1.6vh;
+  min-height: 94vh;
+}
+
+.ng-bento-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8vh;
+}
+
+.ng-bento-bottom {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1.8vh;
+  flex: 1;
+}
+
+.ng-card {
+  padding: 2vh;
+  gap: 1.5vh;
+}
+
+.ng-mini {
+  gap: 1.2vh;
+}
+
+.ng-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1vh;
+}
+
+.ng-card-title {
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  min-width: 0;
+}
+
+.ng-card-title h2 {
+  font-size: var(--fz_m1);
+  font-weight: 700;
+  color: var(--tx1);
+}
+
+.ng-card-title small {
+  display: block;
+  font-size: var(--fz_s1);
+  color: var(--tx3);
+}
+
+.ng-ico-sm {
+  width: 3.4vh;
+  height: 3.4vh;
+  font-size: var(--fz_s3);
+}
+
+.ng-badge {
+  padding: 0.35vh 1vh;
+  border-radius: var(--r_full);
+  background: var(--mco-light);
+  border: 1px solid var(--border-accent);
+  color: var(--primary);
+  font-size: var(--fz_s1);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Filas de calculadoras 3 en 1 */
+.ng-calc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vh;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.ng-calc-row {
+  display: grid;
+  grid-template-columns: 0.72fr 1fr 1fr 0.9fr;
+  gap: 1.2vh;
+  align-items: center;
+  padding: 1.2vh 1.5vh;
+  border-radius: var(--r_m);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  transition: border-color var(--tr_f), background var(--tr_f), box-shadow var(--tr_f), transform var(--tr_f);
+}
+
+.ng-calc-row:hover,
+.ng-calc-row:focus-within {
+  border-color: var(--primary);
+  background: var(--bg2);
+  box-shadow: 0 0.6vh 2vh var(--mco-glow);
+  transform: translateY(-1px);
+}
+
+.ng-calc-tag {
+  line-height: 1.2;
+  border-right: 1px solid var(--border);
+  padding-right: 0.8vh;
+}
+
+.ng-calc-tag small {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--tx3);
+  letter-spacing: 0.04em;
+}
+
+.ng-calc-tag strong {
+  display: block;
+  font-size: var(--fz_s3);
+  color: var(--tx1);
+}
+
+.ng-calc-tag em {
+  font-style: normal;
+  font-size: var(--fz_s1);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.ng-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vh;
+  min-width: 0;
+}
+
+.ng-field span {
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  color: var(--tx3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-calc-res {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.ng-calc-res small {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--tx3);
+}
+
+.ng-calc-res strong {
+  display: block;
+  font-size: var(--fz_m2);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.ng-calc-res em {
+  font-style: normal;
+  font-size: var(--fz_s1);
+  color: var(--tx3);
+  font-weight: 600;
+}
+
+/* Suma Smart */
+.ng-suma-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2vh;
+  flex: 1;
+}
+
+.ng-suma-left,
+.ng-suma-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vh;
+}
+
+.ng-suma-area {
+  flex: 1;
+  min-height: 170px;
+  font-family: monospace;
+  font-size: var(--fz_s3);
+  resize: none;
+}
+
+.ng-row-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6vh;
+}
+
+.ng-suma-total {
+  padding: 1vh;
+  text-align: center;
+  border-radius: var(--r_m);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+}
+
+.ng-suma-total small {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--tx3);
+  letter-spacing: 0.04em;
+}
+
+.ng-suma-total strong {
+  display: block;
+  font-size: var(--fz_l1);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.ng-suma-stats,
+.ng-list-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85vh;
+  flex: 1;
+}
+
+.ng-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1vh;
+  padding: 0.95vh 1.2vh;
+  border-radius: var(--r_s);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  font-size: var(--fz_s2);
+  color: var(--tx2);
+}
+
+.ng-list-row strong {
+  color: var(--tx1);
+}
+
+.ng-pill-pos {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.ng-pill-neg {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.ng-btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+.ng-btn-succ {
+  background: var(--gradient-btn);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 1vh 1.4vh;
+}
+
+.ng-btn-succ:hover {
+  filter: brightness(1.06);
+  color: #ffffff;
+}
+
+@media (max-width: 1120px) {
+  .ng-bento-top,
+  .ng-bento-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ng-calc-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ng-calc-tag {
+    grid-column: 1 / -1;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+    padding-bottom: 0.6vh;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8vh;
+  }
+
+  .ng-calc-res {
+    grid-column: 1 / -1;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 0.5vh;
+    border-top: 1px solid var(--border);
+  }
+
+  .ng-suma-split {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,272 @@
+---
+// src/feature/general/GeneralPage.astro
+import './general.css';
+import { TASAS_PERU, SAMPLE_SUMA } from '@semillas/general.js';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const i18nPayload = JSON.stringify({
+  saves1: t.calc1.r1.saves,
+  saves2: t.calc1.r2.saves,
+  igvLbl: t.calc1.r3.igvLbl,
+  tasaPrefix: t.calc2.tasaPrefix,
+  countSuffix: t.suma.countSuffix,
+  copiedMsg: t.suma.copiedMsg,
+  copyTpl: t.suma.copyTpl,
+  sampleSuma: SAMPLE_SUMA
+});
+---
+
+<section class="ng-gen-wrap" id="dvGeneralView" data-i18n-gen={i18nPayload}>
+  {/* FILA 1: 2 Cards Grandes (Descuentos/IGV + Conversor USD/PEN/EUR) */}
+  <div class="ng-bento-top">
+    {/* Card 1: Descuentos, Precio Objetivo & IGV */}
+    <article class="dv-card ng-card">
+      <header class="ng-card-top">
+        <div class="ng-card-title">
+          <span class="dv-card-ico"><i class="fa-solid fa-percent"></i></span>
+          <div>
+            <h2>{t.calc1.title}</h2>
+            <small>{t.calc1.sub}</small>
+          </div>
+        </div>
+        <span class="ng-badge">{t.calc1.badge}</span>
+      </header>
+
+      <div class="ng-calc-rows">
+        <div class="ng-calc-row">
+          <div class="ng-calc-tag">
+            <small>{t.calc1.r1.kicker}</small>
+            <strong>{t.calc1.r1.tag}</strong>
+            <em>{t.calc1.r1.tagSub}</em>
+          </div>
+          <label class="ng-field">
+            <span>{t.calc1.r1.l1}</span>
+            <input type="number" id="d1Base" class="dv-input" value="46" min="0" step="0.5" />
+          </label>
+          <label class="ng-field">
+            <span>{t.calc1.r1.l2}</span>
+            <input type="number" id="d1Pct" class="dv-input" value="7" min="0" max="99" step="0.5" />
+          </label>
+          <div class="ng-calc-res">
+            <small>{t.calc1.r1.resLbl}</small>
+            <strong id="d1Out">42.78</strong>
+            <em id="d1Sub">{t.calc1.r1.saves} 3.22</em>
+          </div>
+        </div>
+
+        <div class="ng-calc-row">
+          <div class="ng-calc-tag">
+            <small>{t.calc1.r2.kicker}</small>
+            <strong>{t.calc1.r2.tag}</strong>
+            <em>{t.calc1.r2.tagSub}</em>
+          </div>
+          <label class="ng-field">
+            <span>{t.calc1.r2.l1}</span>
+            <input type="number" id="d2Base" class="dv-input" value="46" min="0" step="0.5" />
+          </label>
+          <label class="ng-field">
+            <span>{t.calc1.r2.l2}</span>
+            <input type="number" id="d2Meta" class="dv-input" value="43" min="0" step="0.5" />
+          </label>
+          <div class="ng-calc-res">
+            <small>{t.calc1.r2.resLbl}</small>
+            <strong id="d2Out">6.52%</strong>
+            <em id="d2Sub">{t.calc1.r2.saves} 3.00</em>
+          </div>
+        </div>
+
+        <div class="ng-calc-row">
+          <div class="ng-calc-tag">
+            <small>{t.calc1.r3.kicker}</small>
+            <strong>{t.calc1.r3.tag}</strong>
+            <em>{t.calc1.r3.tagSub}</em>
+          </div>
+          <label class="ng-field">
+            <span>{t.calc1.r3.l1}</span>
+            <input type="number" id="d3Base" class="dv-input" value="100" min="0" step="1" />
+          </label>
+          <label class="ng-field">
+            <span>{t.calc1.r3.l2}</span>
+            <input type="number" id="d3Cant" class="dv-input" value="1" min="1" />
+          </label>
+          <div class="ng-calc-res">
+            <small>{t.calc1.r3.resLbl}</small>
+            <strong id="d3Out">118.00</strong>
+            <em id="d3Sub">{t.calc1.r3.igvLbl} 18.00</em>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    {/* Card 2: Conversor USD · PEN · EUR */}
+    <article class="dv-card ng-card">
+      <header class="ng-card-top">
+        <div class="ng-card-title">
+          <span class="dv-card-ico"><i class="fa-solid fa-coins"></i></span>
+          <div>
+            <h2>{t.calc2.title}</h2>
+            <small>{t.calc2.sub}</small>
+          </div>
+        </div>
+        <span class="ng-badge" id="mModeBadge">{t.calc2.tasaPrefix} 3.72</span>
+      </header>
+
+      <div class="ng-calc-rows">
+        <div class="ng-calc-row">
+          <div class="ng-calc-tag">
+            <small>{t.calc2.r1.kicker}</small>
+            <strong>{t.calc2.r1.tag}</strong>
+            <em>{t.calc2.r1.tagSub}</em>
+          </div>
+          <label class="ng-field">
+            <span>{t.calc2.r1.l1}</span>
+            <input type="number" id="m1Usd" class="dv-input" value="43" min="0" step="1" />
+          </label>
+          <label class="ng-field">
+            <span>{t.calc2.r1.l2}</span>
+            <input type="number" id="mTasa" class="dv-input" value="3.72" step="0.01" />
+          </label>
+          <div class="ng-calc-res">
+            <small>{t.calc2.r1.resLbl}</small>
+            <strong id="m1Out">S/ 159.96</strong>
+            <em id="m1Sub">€ 39.81 EUR</em>
+          </div>
+        </div>
+
+        <div class="ng-calc-row">
+          <div class="ng-calc-tag">
+            <small>{t.calc2.r2.kicker}</small>
+            <strong>{t.calc2.r2.tag}</strong>
+            <em>{t.calc2.r2.tagSub}</em>
+          </div>
+          <label class="ng-field">
+            <span>{t.calc2.r2.l1}</span>
+            <input type="number" id="m2Pen" class="dv-input" value="160" min="0" step="1" />
+          </label>
+          <label class="ng-field">
+            <span>{t.calc2.r2.l2}</span>
+            <input type="text" id="mTasaRef" class="dv-input" value="3.72" readonly />
+          </label>
+          <div class="ng-calc-res">
+            <small>{t.calc2.r2.resLbl}</small>
+            <strong id="m2Out">$ 43.01</strong>
+            <em id="m2Sub">€ 39.83 EUR</em>
+          </div>
+        </div>
+
+        <div class="ng-calc-row">
+          <div class="ng-calc-tag">
+            <small>{t.calc2.r3.kicker}</small>
+            <strong>{t.calc2.r3.tag}</strong>
+            <em>{t.calc2.r3.tagSub}</em>
+          </div>
+          <label class="ng-field">
+            <span>{t.calc2.r3.l1}</span>
+            <input type="number" id="m3Neto" class="dv-input" value="43" min="0" step="1" />
+          </label>
+          <label class="ng-field">
+            <span>{t.calc2.r3.l2}</span>
+            <input type="number" id="m3Com" class="dv-input" value="4" min="0" step="0.5" />
+          </label>
+          <div class="ng-calc-res">
+            <small>{t.calc2.r3.resLbl}</small>
+            <strong id="m3Out">$ 44.79</strong>
+            <em id="m3Sub">S/ 166.63</em>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  {/* FILA 2: Suma Smart (2fr) + Tasas Perú (1fr) + Precios Psicológicos (1fr) */}
+  <div class="ng-bento-bottom">
+    <article class="dv-card ng-card">
+      <header class="ng-card-top">
+        <div class="ng-card-title">
+          <span class="dv-card-ico ng-ico-sm"><i class="fa-solid fa-table-list"></i></span>
+          <div>
+            <h2>{t.suma.title}</h2>
+            <small>{t.suma.sub}</small>
+          </div>
+        </div>
+        <span class="ng-badge" id="smCountBadge">4 {t.suma.countSuffix}</span>
+      </header>
+
+      <div class="ng-suma-split">
+        <div class="ng-suma-left">
+          <textarea id="smIn" class="dv-input ng-suma-area" placeholder={t.suma.placeholder}>1&#10;2&#10;3&#10;-3</textarea>
+          <div class="ng-row-btns">
+            <button type="button" class="dv-btn dv-btn-sm" id="smSample">{t.suma.btnSample}</button>
+            <button type="button" class="dv-btn dv-btn-sm" id="smPos">{t.suma.btnPos}</button>
+            <button type="button" class="dv-btn dv-btn-sm" id="smSort">{t.suma.btnSort}</button>
+            <button type="button" class="dv-btn dv-btn-sm" id="smClear">{t.suma.btnClear}</button>
+          </div>
+        </div>
+
+        <div class="ng-suma-right">
+          <div class="ng-suma-total">
+            <small>{t.suma.totalLbl}</small>
+            <strong id="smTotal">3.00</strong>
+          </div>
+          <div class="ng-suma-stats">
+            <div class="ng-list-row"><strong>{t.suma.plusLbl}</strong><span id="smPlus" class="ng-pill-pos">+6.00</span></div>
+            <div class="ng-list-row"><strong>{t.suma.minusLbl}</strong><span id="smMinus" class="ng-pill-neg">-3.00</span></div>
+            <div class="ng-list-row"><strong>{t.suma.avgLbl}</strong><span id="smAvg">0.75</span></div>
+            <div class="ng-list-row"><strong>{t.suma.igvLbl}</strong><span id="smIgv">3.54</span></div>
+            <div class="ng-list-row"><strong>{t.suma.dtoLbl}</strong><span id="smDto10">2.70</span></div>
+          </div>
+          <button type="button" class="dv-btn dv-btn-sm ng-btn-succ ng-btn-full" id="smCopy">
+            <i class="fa-regular fa-copy"></i>
+            <span>{t.suma.btnCopy}</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="dv-card ng-card ng-mini">
+      <header class="ng-card-top">
+        <div class="ng-card-title">
+          <span class="dv-card-ico ng-ico-sm"><i class="fa-solid fa-scale-balanced"></i></span>
+          <h2>{t.tasas.title}</h2>
+        </div>
+        <span class="ng-badge">{t.tasas.badge}</span>
+      </header>
+      <div class="ng-list-col">
+        {TASAS_PERU.map((item) => (
+          <div class="ng-list-row">
+            <strong class="ng-pill-pos">{item.key}</strong>
+            <span>{t.tasas.items[item.id]}</span>
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <article class="dv-card ng-card ng-mini">
+      <header class="ng-card-top">
+        <div class="ng-card-title">
+          <span class="dv-card-ico ng-ico-sm"><i class="fa-solid fa-tags"></i></span>
+          <h2>{t.psico.title}</h2>
+        </div>
+        <span class="ng-badge">{t.psico.badge}</span>
+      </header>
+      <input type="number" id="psBase" class="dv-input" value="50" min="0" step="1" placeholder={t.psico.placeholder} />
+      <div class="ng-list-col">
+        <div class="ng-list-row"><strong>{t.psico.g90}</strong><span id="ps90">S/ 49.90</span></div>
+        <div class="ng-list-row"><strong>{t.psico.g99}</strong><span id="ps99">S/ 49.99</span></div>
+        <div class="ng-list-row"><strong>{t.psico.ancla}</strong><span id="psAncla">S/ 62.50</span></div>
+        <div class="ng-list-row"><strong>{t.psico.pack}</strong><span id="psPack">S/ 135.00</span></div>
+      </div>
+    </article>
+  </div>
+</section>

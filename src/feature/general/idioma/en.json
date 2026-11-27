@@ -1,0 +1,57 @@
+{
+  "calc1": {
+    "title": "Discounts, Target Price & Tax",
+    "sub": "3 independent live calculators, no tab switching",
+    "badge": "3 IN 1",
+    "r1": { "kicker": "CALC", "tag": "Disc %", "tagSub": "to price", "l1": "List price", "l2": "Discount (%)", "resLbl": "FINAL PRICE", "saves": "You save" },
+    "r2": { "kicker": "CALC", "tag": "Target", "tagSub": "price", "l1": "Original price", "l2": "Target price", "resLbl": "DISC. NEEDED", "saves": "You save" },
+    "r3": { "kicker": "CALC", "tag": "+ TAX", "tagSub": "18% VAT", "l1": "Net amount (no tax)", "l2": "Units", "resLbl": "WITH TAX (18%)", "igvLbl": "Tax" }
+  },
+  "calc2": {
+    "title": "USD · PEN · EUR Converter",
+    "sub": "Direct FX, reverse PEN conversion & POS fee target",
+    "tasaPrefix": "RATE",
+    "r1": { "kicker": "EXCHANGE", "tag": "USD → S/", "tagSub": "direct", "l1": "In Dollars ($)", "l2": "Exchange rate (S/)", "resLbl": "IN SOLES (PEN)" },
+    "r2": { "kicker": "EXCHANGE", "tag": "S/ → USD", "tagSub": "reverse", "l1": "In Soles (S/)", "l2": "Applied rate", "resLbl": "IN DOLLARS (USD)" },
+    "r3": { "kicker": "CHARGE", "tag": "POS %", "tagSub": "net goal", "l1": "Net to receive ($)", "l2": "POS fee (%)", "resLbl": "CHARGE WITH POS" }
+  },
+  "suma": {
+    "title": "Smart Sum · Paste from Excel or WhatsApp",
+    "sub": "Paste numbers (positive, negative, with S/ or $) for instant breakdown",
+    "countSuffix": "NUMBERS",
+    "placeholder": "Paste numbers line by line...\n1\n2\n3\n-3",
+    "btnSample": "Sales Sample",
+    "btnPos": "Only +",
+    "btnSort": "Sort",
+    "btnClear": "Clear",
+    "totalLbl": "NET TOTAL SUM",
+    "plusLbl": "Positives (+)",
+    "minusLbl": "Negatives (-)",
+    "avgLbl": "Average",
+    "igvLbl": "Total + 18% Tax",
+    "dtoLbl": "Total - 10% Disc",
+    "btnCopy": "Copy Summary",
+    "copiedMsg": "Summary copied!",
+    "copyTpl": "Net Sum: {total} | Positives: {plus} | Negatives: {minus} | +Tax: {igv}"
+  },
+  "tasas": {
+    "title": "Peru Tax & POS Rates",
+    "badge": "GUIDE",
+    "items": {
+      "igv18": "General / SME Tax Regime",
+      "igv10": "Restaurants & Hotels (Law 31556)",
+      "yape": "Zero-fee QR transfer",
+      "pos": "Card Gateway (Niubiz / Culqi)",
+      "nrus": "Monthly flat tier from S/ 20"
+    }
+  },
+  "psico": {
+    "title": "Psychological Pricing",
+    "badge": "MARKETING",
+    "placeholder": "Base price...",
+    "g90": "Hook .90",
+    "g99": "Hook .99",
+    "ancla": "Anchor (+25%)",
+    "pack": "3-Pack (-10%)"
+  }
+}
