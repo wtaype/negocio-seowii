@@ -17,9 +17,9 @@ export const configurar = {
   },
 
   navPrincipal: [
-    { id: 'inicio', href: '/', icono: 'fa-solid fa-wand-magic-sparkles' },
-    { id: 'catalogo', href: '/catalogo', icono: 'fa-solid fa-layer-group' },
-    { id: 'cotizar', href: '/cotizar', icono: 'fa-solid fa-calculator' }
+    { id: 'inicio', href: '/', icono: 'fa-solid fa-store' },
+    { id: 'qr', href: '/qr', icono: 'fa-solid fa-qrcode' },
+    { id: 'yape', href: '/yape', icono: 'fa-solid fa-mobile-screen-button' }
   ],
 
   navInferior: [

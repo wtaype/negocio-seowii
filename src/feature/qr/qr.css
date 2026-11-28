@@ -1,0 +1,477 @@
+/* src/feature/qr/qr.css */
+/* Generador QR Pro · 100% tokens de witema.css Verde NYSE */
+
+.ng-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vh;
+  padding-block: 0.4vh 1.6vh;
+  min-height: 94vh;
+}
+
+.ng-qr-title {
+  font-size: var(--fz_m3);
+  font-weight: 700;
+  color: var(--tx1);
+}
+
+.ng-qr-grad {
+  background: var(--gradient-btn);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ng-qr-sub {
+  font-size: var(--fz_s2);
+  color: var(--tx3);
+}
+
+.ng-qr-badge {
+  padding: 0.4vh 1.1vh;
+  border-radius: var(--r_full);
+  background: var(--mco-light);
+  border: 1px solid var(--border-accent);
+  color: var(--primary);
+  font-size: var(--fz_s1);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ng-qr-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.6vh;
+  align-items: start;
+}
+
+.ng-qr-config,
+.ng-qr-preview-card {
+  gap: 1.3vh;
+}
+
+.ng-qr-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.7vh;
+  font-size: var(--fz_m1);
+  font-weight: 700;
+  color: var(--tx1);
+}
+
+.ng-qr-h2 i {
+  color: var(--primary);
+}
+
+.ng-qr-tabs,
+.ng-qr-models,
+.ng-qr-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7vh;
+}
+
+.ng-qr-tab.is-active,
+.ng-qr-model.is-active {
+  background: var(--mco-light);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.ng-qr-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.ng-qr-pane[hidden] {
+  display: none;
+}
+
+.ng-qr-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1vh;
+}
+
+.ng-qr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45vh;
+  min-width: 0;
+}
+
+.ng-qr-field span {
+  font-size: var(--fz_s2);
+  font-weight: 600;
+  color: var(--tx2);
+}
+
+.ng-qr-sep {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.2vh 0;
+}
+
+.ng-qr-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6vh;
+  padding: 0.65vh 1.1vh;
+  border-radius: var(--r_m);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  color: var(--tx2);
+  font-family: inherit;
+  font-size: var(--fz_s2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--tr_f), color var(--tr_f);
+}
+
+.ng-qr-swatch.is-active {
+  border-color: var(--primary);
+  color: var(--tx1);
+  background: var(--mco-light);
+}
+
+.ng-qr-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ng-qr-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.8vh;
+  border-radius: var(--r_m);
+  background: var(--bg1);
+  border: 1px dashed var(--border-accent);
+  min-height: 320px;
+}
+
+.ng-qr-canvas {
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  border-radius: var(--r_m);
+  box-shadow: var(--shadow-card);
+}
+
+.ng-qr-payload {
+  display: block;
+  padding: 0.7vh 1vh;
+  border-radius: var(--r_s);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-family: monospace;
+  font-size: var(--fz_s1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-qr-export-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8vh;
+  flex-wrap: nowrap;
+}
+
+.ng-qr-scale-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6vh;
+  flex-shrink: 0;
+}
+
+.ng-qr-scale-lbl {
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  color: var(--tx2);
+  white-space: nowrap;
+}
+
+.ng-qr-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.6vh;
+}
+
+.ng-qr-actions .dv-btn {
+  white-space: nowrap;
+  padding: 0.65vh 1.1vh;
+}
+
+.ng-qr-btn-pri {
+  background: var(--gradient-btn);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.ng-qr-btn-pri:hover {
+  filter: brightness(1.06);
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .ng-qr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ng-qr-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-qr-export-bar,
+  .ng-qr-actions {
+    flex-wrap: wrap;
+  }
+
+  .ng-qr-actions .dv-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media print {
+  .dv-sidebar,
+  .dv-mob-header,
+  .dv-mobile,
+  .ng-qr-config,
+  .ng-qr-export-bar,
+  .ng-qr-actions,
+  .ng-qr-payload,
+  .ng-qr-wrap > .dv-card:first-child {
+    display: none !important;
+  }
+
+  .ng-qr-grid {
+    display: block;
+  }
+
+  .ng-qr-stage {
+    border: none;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .ng-qr-canvas {
+    max-height: 95vh;
+    box-shadow: none;
+  }
+}
+
+/* Selector Normal / Pro / VIP */
+.ng-qr-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8vh;
+}
+
+.ng-qr-tier-pills {
+  display: inline-flex;
+  padding: 0.3vh;
+  border-radius: var(--r_full);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  gap: 0.3vh;
+}
+
+.ng-qr-tier-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45vh;
+  padding: 0.45vh 1.1vh;
+  border-radius: var(--r_full);
+  border: none;
+  background: transparent;
+  color: var(--tx3);
+  font-family: inherit;
+  font-size: var(--fz_s1);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--tr_f);
+}
+
+.ng-qr-tier-btn.is-active {
+  background: var(--gradient-btn);
+  color: #ffffff;
+}
+
+.ng-qr-custom-pick input[type="color"] {
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ng-qr-tier-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  padding: 1.2vh;
+  border-radius: var(--r_m);
+  background: var(--bg1);
+  border: 1px solid var(--border-accent);
+}
+
+.ng-qr-tier-box.is-vip {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(16, 185, 129, 0.06));
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+.ng-qr-tier-box[hidden] {
+  display: none;
+}
+
+.ng-qr-tier-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5vh;
+  font-size: var(--fz_s1);
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ng-qr-tier-box.is-vip .ng-qr-tier-tag {
+  color: var(--warning);
+}
+
+.ng-qr-logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6vh;
+}
+
+.ng-qr-logo-row .dv-input {
+  flex: 1 1 180px;
+}
+
+.ng-qr-range {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.ng-qr-mini-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45vh;
+}
+
+.ng-qr-mini-btn {
+  padding: 0.45vh 0.9vh;
+  border-radius: var(--r_s);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--tx2);
+  font-family: inherit;
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--tr_f);
+}
+
+.ng-qr-mini-btn.is-active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--mco-light);
+}
+
+.ng-qr-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7vh;
+  font-size: var(--fz_s2);
+  font-weight: 600;
+  color: var(--tx1);
+  cursor: pointer;
+}
+
+.ng-qr-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.ng-qr-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.ng-qr-actions-end {
+  align-items: flex-end;
+}
+
+.ng-qr-extras-card {
+  gap: 1.1vh;
+}
+
+.ng-qr-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65vh;
+}
+
+.ng-qr-preset-btn {
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ng-qr-preset-btn.is-active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--mco-light);
+}
+
+@media (max-width: 640px) {
+  .ng-qr-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ng-qr-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65vh;
+}
+
+.ng-qr-tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7vh;
+  font-size: var(--fz_s2);
+  color: var(--tx2);
+  line-height: 1.45;
+}
+
+.ng-qr-tips li i {
+  color: var(--primary);
+  margin-top: 0.25vh;
+}

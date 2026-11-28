@@ -3,14 +3,15 @@
 // ⭐ Enrutador único bilingüe — negocio.seowii.com
 import Principal from '@layouts/Principal.astro';
 import GeneralPage from '@feature/general/GeneralPage.astro';
+import QrPage from '@feature/qr/QrPage.astro';
 import { app, slogan } from '@wii';
 import { LISTA_IDIOMAS, buildRuta, getCoreLang, type Idioma } from '@idioma';
 
 export function getStaticPaths() {
   const modulos = [
     { id: 'inicio', href: '/' },
-    { id: 'catalogo', href: '/catalogo' },
-    { id: 'cotizar', href: '/cotizar' }
+    { id: 'qr', href: '/qr' },
+    { id: 'yape', href: '/yape' }
   ];
 
   return modulos.flatMap(({ id, href }) =>
@@ -22,7 +23,8 @@ export function getStaticPaths() {
 }
 
 const PAGES: Record<string, any> = {
-  inicio: GeneralPage
+  inicio: GeneralPage,
+  qr: QrPage
 };
 
 const { idioma, modulo } = Astro.props;
@@ -40,7 +42,7 @@ const Page = PAGES[modulo];
   ) : (
     <section class="dv-fase1-check">
       <article class="dv-card-demo">
-        <span class="dv-badge">PRÓXIMA FASE</span>
+        <span class="dv-badge">FASE 4 · PRÓXIMAMENTE</span>
         <h1>{label}</h1>
         <p class="dv-sub">{slogan} · <code>/{modulo}</code></p>
       </article>

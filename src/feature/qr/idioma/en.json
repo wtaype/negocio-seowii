@@ -1,0 +1,89 @@
+{
+  "titleStart": "QR Code",
+  "titleAccent": "Studio",
+  "sub": "Create QR codes for your website, WhatsApp, WiFi, or menu in print-ready templates.",
+  "badge": "PNG · SVG · A4",
+  "typesTitle": "1. What is your QR for?",
+  "types": {
+    "web": { "label": "Web / Menu", "urlLbl": "Website, menu or catalog URL *", "urlPh": "https://my-business.com/menu" },
+    "wa": { "label": "WhatsApp", "telLbl": "WhatsApp number (with country code) *", "telPh": "15551234567", "msgLbl": "Prefilled message", "msgPh": "Hi, I'd like to place an order..." },
+    "wifi": { "label": "Guest WiFi", "ssidLbl": "WiFi Network Name (SSID) *", "ssidPh": "MyBusiness_WiFi", "passLbl": "WiFi Password", "passPh": "GuestPass2026", "secLbl": "Security" },
+    "maps": { "label": "Maps / Social", "urlLbl": "Google Maps, Instagram or TikTok URL *", "urlPh": "https://maps.google.com/?q=..." },
+    "texto": { "label": "Text / Coupon", "txtLbl": "Text, promo code or note *", "txtPh": "SAVE15: 15% off today" }
+  },
+  "designTitle": "2. Customize Template",
+  "tiers": {
+    "normal": "Normal",
+    "pro": "Pro",
+    "vip": "VIP"
+  },
+  "bizTitleLbl": "Card Title",
+  "bizTitlePh": "e.g. Central Cafe · Digital Menu",
+  "bizSubLbl": "Subtitle / Call to Action",
+  "bizSubPh": "e.g. Scan with your camera",
+  "modelLbl": "Visual Template",
+  "models": {
+    "minimal": "Classic",
+    "card": "Pro Card",
+    "poster": "Table Poster",
+    "a4": "A4 Sheet (4x)"
+  },
+  "colorLbl": "QR Color",
+  "customColorLbl": "Custom",
+  "colors": {
+    "negro": "Black",
+    "verde": "NYSE Green",
+    "azul": "Blue",
+    "dorado": "Gold"
+  },
+  "pro": {
+    "logoTitle": "Center Logo (Upload, Ctrl+V or Image URL)",
+    "logoUrlPh": "Paste image link https://...png/webp",
+    "logoUpload": "Upload Logo",
+    "logoClear": "Remove",
+    "logoSize": "Logo Size",
+    "dotsLbl": "Module Style",
+    "dotsOpts": { "square": "Square", "rounded": "Rounded", "dots": "Dots" },
+    "bgLbl": "Card Background",
+    "bgOpts": { "light": "White", "dark": "Dark", "transparent": "Transparent" },
+    "footerLbl": "Card Footer",
+    "footerPh": "e.g. @mybusiness"
+  },
+  "vip": {
+    "gradLbl": "QR Gradient",
+    "gradColor2": "Secondary Color",
+    "eyesLbl": "Corner Eyes Style",
+    "eyesOpts": { "square": "Square", "rounded": "Rounded", "circle": "Circle" },
+    "badgeLbl": "Top Badge (optional)",
+    "badgePh": "e.g. FREE WIFI · VIP OFFER",
+    "scaleLbl": "Quality",
+    "scaleOpts": { "1": "HD (1x)", "2": "Full HD (2x)", "3": "4K (3x)" }
+  },
+  "previewTitle": "Live Preview",
+  "dlPng": "Download PNG",
+  "dlSvg": "Download SVG",
+  "printBtn": "Print",
+  "copyData": "Copy QR Data",
+  "copiedMsg": "QR content copied!",
+  "defaultTitle": "My Business",
+  "defaultSub": "Scan with your camera",
+  "defaultFooter": "negocio.seowii.com",
+  "presetsTitle": "Quick Styles (1 Click)",
+  "presets": {
+    "carta": { "label": "Restaurant Menu", "title": "Our Menu", "sub": "Scan to view menu", "badge": "DIGITAL MENU" },
+    "wifi": { "label": "Guest WiFi", "title": "Free WiFi", "sub": "Connect instantly", "badge": "GUEST WIFI" },
+    "wa": { "label": "WhatsApp Orders", "title": "Order on WhatsApp", "sub": "Fast support", "badge": "DELIVERY" },
+    "vip": { "label": "Dark VIP", "title": "VIP Access", "sub": "Scan here", "badge": "EXCLUSIVE" },
+    "maps": { "label": "Maps Location", "title": "Find Us", "sub": "Open Google Maps", "badge": "LOCATION" },
+    "cupon": { "label": "Promo Coupon", "title": "10% Discount", "sub": "Show at checkout", "badge": "SPECIAL OFFER" },
+    "redes": { "label": "Social Media", "title": "Follow Us", "sub": "Instagram & TikTok", "badge": "FOLLOW US" },
+    "a4": { "label": "A4 Sheet (4x)", "title": "My Business", "sub": "Scan with your camera", "badge": "PRINT A4" },
+    "minimal": { "label": "Classic Black", "title": "My Business", "sub": "Scan here", "badge": "" }
+  },
+  "scanTipsTitle": "100% Scan Checklist",
+  "scanTips": [
+    "If you add a center logo, keep its size between 18% and 24% for instant scanning.",
+    "For A4 sheets or table posters, export in Full HD (2x) or Ultra 4K.",
+    "Always test your QR code with your phone camera before printing."
+  ]
+}

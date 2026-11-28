@@ -1,0 +1,354 @@
+---
+// src/feature/qr/QrPage.astro
+import './qr.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const tipos = [
+  { id: 'web', ico: 'fa-solid fa-globe' },
+  { id: 'wa', ico: 'fa-brands fa-whatsapp' },
+  { id: 'wifi', ico: 'fa-solid fa-wifi' },
+  { id: 'maps', ico: 'fa-solid fa-location-dot' },
+  { id: 'texto', ico: 'fa-solid fa-ticket' }
+];
+
+const modelos = [
+  { id: 'minimal', ico: 'fa-solid fa-qrcode' },
+  { id: 'card', ico: 'fa-regular fa-id-card' },
+  { id: 'poster', ico: 'fa-solid fa-store' },
+  { id: 'a4', ico: 'fa-solid fa-print' }
+];
+
+const colores = [
+  { id: 'negro', hex: '#0f172a' },
+  { id: 'verde', hex: '#059669' },
+  { id: 'azul', hex: '#0284c7' },
+  { id: 'dorado', hex: '#b45309' }
+];
+
+const presets = [
+  { id: 'carta', ico: 'fa-solid fa-utensils' },
+  { id: 'wifi', ico: 'fa-solid fa-wifi' },
+  { id: 'wa', ico: 'fa-brands fa-whatsapp' },
+  { id: 'vip', ico: 'fa-solid fa-crown' },
+  { id: 'maps', ico: 'fa-solid fa-location-dot' },
+  { id: 'cupon', ico: 'fa-solid fa-ticket' },
+  { id: 'redes', ico: 'fa-solid fa-share-nodes' },
+  { id: 'a4', ico: 'fa-solid fa-print' },
+  { id: 'minimal', ico: 'fa-solid fa-qrcode' }
+];
+
+const i18nPayload = JSON.stringify({
+  copiedMsg: t.copiedMsg,
+  defaultTitle: t.defaultTitle,
+  defaultSub: t.defaultSub,
+  defaultFooter: t.defaultFooter,
+  presets: t.presets
+});
+---
+
+<section class="ng-qr-wrap" id="dvQrView" data-i18n-qr={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-qrcode"></i></span>
+        <div>
+          <h1 class="ng-qr-title">
+            {t.titleStart} <span class="ng-qr-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="ng-qr-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="ng-qr-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="ng-qr-grid">
+    {/* Columna Izquierda: Configuración completa en vista directa */}
+    <article class="dv-card ng-qr-config">
+      <h2 class="ng-qr-h2">{t.typesTitle}</h2>
+      <div class="ng-qr-tabs" id="qrTypeTabs">
+        {tipos.map((tp, idx) => (
+          <button
+            type="button"
+            class={`dv-btn dv-btn-sm ng-qr-tab ${idx === 0 ? 'is-active' : ''}`}
+            data-qr-type={tp.id}
+          >
+            <i class={tp.ico}></i>
+            <span>{t.types[tp.id].label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Campos dinámicos por tipo */}
+      <div class="ng-qr-fields">
+        <div class="ng-qr-pane" data-qr-pane="web">
+          <label class="ng-qr-field">
+            <span>{t.types.web.urlLbl}</span>
+            <input type="url" id="qrUrl" class="dv-input" value="https://negocio.seowii.com" placeholder={t.types.web.urlPh} />
+          </label>
+        </div>
+
+        <div class="ng-qr-pane" data-qr-pane="wa" hidden>
+          <label class="ng-qr-field">
+            <span>{t.types.wa.telLbl}</span>
+            <input type="tel" id="qrWaTel" class="dv-input" placeholder={t.types.wa.telPh} />
+          </label>
+          <label class="ng-qr-field">
+            <span>{t.types.wa.msgLbl}</span>
+            <input type="text" id="qrWaMsg" class="dv-input" placeholder={t.types.wa.msgPh} />
+          </label>
+        </div>
+
+        <div class="ng-qr-pane" data-qr-pane="wifi" hidden>
+          <label class="ng-qr-field">
+            <span>{t.types.wifi.ssidLbl}</span>
+            <input type="text" id="qrWifiSsid" class="dv-input" placeholder={t.types.wifi.ssidPh} />
+          </label>
+          <div class="ng-qr-row-2">
+            <label class="ng-qr-field">
+              <span>{t.types.wifi.passLbl}</span>
+              <input type="text" id="qrWifiPass" class="dv-input" placeholder={t.types.wifi.passPh} />
+            </label>
+            <label class="ng-qr-field">
+              <span>{t.types.wifi.secLbl}</span>
+              <select id="qrWifiSec" class="dv-input">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">Sin clave</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="ng-qr-pane" data-qr-pane="maps" hidden>
+          <label class="ng-qr-field">
+            <span>{t.types.maps.urlLbl}</span>
+            <input type="url" id="qrMapsUrl" class="dv-input" placeholder={t.types.maps.urlPh} />
+          </label>
+        </div>
+
+        <div class="ng-qr-pane" data-qr-pane="texto" hidden>
+          <label class="ng-qr-field">
+            <span>{t.types.texto.txtLbl}</span>
+            <textarea id="qrTexto" class="dv-input" rows="3" placeholder={t.types.texto.txtPh}></textarea>
+          </label>
+        </div>
+      </div>
+
+      <hr class="ng-qr-sep" />
+
+      <h2 class="ng-qr-h2">{t.designTitle}</h2>
+
+      <div class="ng-qr-row-2">
+        <label class="ng-qr-field">
+          <span>{t.bizTitleLbl}</span>
+          <input type="text" id="qrTitle" class="dv-input" value={t.defaultTitle} placeholder={t.bizTitlePh} />
+        </label>
+        <label class="ng-qr-field">
+          <span>{t.bizSubLbl}</span>
+          <input type="text" id="qrSub" class="dv-input" value={t.defaultSub} placeholder={t.bizSubPh} />
+        </label>
+      </div>
+
+      <div class="ng-qr-field">
+        <span>{t.modelLbl}</span>
+        <div class="ng-qr-models" id="qrModelTabs">
+          {modelos.map((m, idx) => (
+            <button
+              type="button"
+              class={`dv-btn dv-btn-sm ng-qr-model ${idx === 1 ? 'is-active' : ''}`}
+              data-qr-model={m.id}
+            >
+              <i class={m.ico}></i>
+              <span>{t.models[m.id]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-qr-field">
+        <span>{t.colorLbl}</span>
+        <div class="ng-qr-colors" id="qrColorTabs">
+          {colores.map((c, idx) => (
+            <button
+              type="button"
+              class={`ng-qr-swatch ${idx === 1 ? 'is-active' : ''}`}
+              data-qr-color={c.id}
+            >
+              <span class="ng-qr-dot" style={`background:${c.hex}`}></span>
+              <span>{t.colors[c.id]}</span>
+            </button>
+          ))}
+          <label class="ng-qr-swatch ng-qr-custom-pick" data-qr-color="custom">
+            <input type="color" id="qrCustomColor" value="#059669" />
+            <span>{t.customColorLbl}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ng-qr-row-2">
+        <label class="ng-qr-check">
+          <input type="checkbox" id="qrUseGrad" />
+          <span>{t.vip.gradLbl}</span>
+        </label>
+        <label class="ng-qr-swatch ng-qr-custom-pick">
+          <input type="color" id="qrColor2" value="#34d399" />
+          <span>{t.vip.gradColor2}</span>
+        </label>
+      </div>
+
+      <div class="ng-qr-field">
+        <span>{t.pro.logoTitle}</span>
+        <div class="ng-qr-logo-row">
+          <input type="url" id="qrLogoUrl" class="dv-input" placeholder={t.pro.logoUrlPh} />
+          <input type="file" id="qrLogoFile" accept="image/*" hidden />
+          <button type="button" class="dv-btn dv-btn-sm" id="qrLogoPick">
+            <i class="fa-solid fa-upload"></i>
+            <span>{t.pro.logoUpload}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="qrLogoClear">
+            <i class="fa-solid fa-xmark"></i>
+            <span>{t.pro.logoClear}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ng-qr-row-2">
+        <div class="ng-qr-field">
+          <span>{t.pro.logoSize}: <strong id="qrLogoSizeVal">22%</strong></span>
+          <input type="range" id="qrLogoSize" class="ng-qr-range" min="15" max="30" value="22" />
+        </div>
+        <label class="ng-qr-field">
+          <span>{t.pro.footerLbl}</span>
+          <input type="text" id="qrFooter" class="dv-input" value={t.defaultFooter} placeholder={t.pro.footerPh} />
+        </label>
+      </div>
+
+      <div class="ng-qr-row-2">
+        <div class="ng-qr-field">
+          <span>{t.pro.dotsLbl}</span>
+          <div class="ng-qr-mini-pills">
+            {(['square', 'rounded', 'dots'] as const).map((d, i) => (
+              <button type="button" class={`ng-qr-mini-btn ${i === 0 ? 'is-active' : ''}`} data-qr-dots={d}>
+                {t.pro.dotsOpts[d]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="ng-qr-field">
+          <span>{t.vip.eyesLbl}</span>
+          <div class="ng-qr-mini-pills">
+            {(['square', 'rounded', 'circle'] as const).map((ey, i) => (
+              <button type="button" class={`ng-qr-mini-btn ${i === 0 ? 'is-active' : ''}`} data-qr-eyes={ey}>
+                {t.vip.eyesOpts[ey]}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="ng-qr-row-2">
+        <div class="ng-qr-field">
+          <span>{t.pro.bgLbl}</span>
+          <div class="ng-qr-mini-pills">
+            {(['light', 'dark', 'transparent'] as const).map((bg, i) => (
+              <button type="button" class={`ng-qr-mini-btn ${i === 0 ? 'is-active' : ''}`} data-qr-bg={bg}>
+                {t.pro.bgOpts[bg]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <label class="ng-qr-field">
+          <span>{t.vip.badgeLbl}</span>
+          <input type="text" id="qrBadge" class="dv-input" placeholder={t.vip.badgePh} />
+        </label>
+      </div>
+    </article>
+
+    {/* Columna Derecha: Vista Previa + Presets Rápidos & Checklist */}
+    <div class="ng-qr-right-col">
+      <article class="dv-card ng-qr-preview-card">
+        <div class="dv-card-head">
+          <h2 class="ng-qr-h2"><i class="fa-solid fa-eye"></i> {t.previewTitle}</h2>
+          <button type="button" class="dv-btn dv-btn-sm" id="qrCopyBtn">
+            <i class="fa-regular fa-copy"></i>
+            <span>{t.copyData}</span>
+          </button>
+        </div>
+
+        <div class="ng-qr-stage">
+          <canvas id="qrCanvas" class="ng-qr-canvas"></canvas>
+        </div>
+
+        <code class="ng-qr-payload" id="qrPayloadPreview">https://negocio.seowii.com</code>
+
+        <div class="ng-qr-export-bar">
+          <div class="ng-qr-scale-group">
+            <span class="ng-qr-scale-lbl">{t.vip.scaleLbl}</span>
+            <div class="ng-qr-mini-pills">
+              {(['1', '2', '3'] as const).map((sc, i) => (
+                <button
+                  type="button"
+                  class={`ng-qr-mini-btn ${i === 0 ? 'is-active' : ''}`}
+                  data-qr-scale={sc}
+                  title={t.vip.scaleOpts[sc]}
+                >
+                  {t.vip.scaleOpts[sc]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="ng-qr-actions">
+            <button type="button" class="dv-btn dv-btn-sm ng-qr-btn-pri" id="qrDlPng">
+              <i class="fa-solid fa-download"></i>
+              <span>{t.dlPng}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="qrDlSvg">
+              <i class="fa-solid fa-bezier-curve"></i>
+              <span>{t.dlSvg}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="qrPrintBtn">
+              <i class="fa-solid fa-print"></i>
+              <span>{t.printBtn}</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="dv-card ng-qr-extras-card">
+        <h2 class="ng-qr-h2"><i class="fa-solid fa-wand-magic-sparkles"></i> {t.presetsTitle}</h2>
+        <div class="ng-qr-presets">
+          {presets.map((p) => (
+            <button type="button" class="dv-btn dv-btn-sm ng-qr-preset-btn" data-qr-preset={p.id}>
+              <i class={p.ico}></i>
+              <span>{t.presets[p.id].label}</span>
+            </button>
+          ))}
+        </div>
+
+        <hr class="ng-qr-sep" />
+
+        <h2 class="ng-qr-h2"><i class="fa-solid fa-circle-check"></i> {t.scanTipsTitle}</h2>
+        <ul class="ng-qr-tips">
+          {(t.scanTips || []).map((tip: string) => (
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>{tip}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

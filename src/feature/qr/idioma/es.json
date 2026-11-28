@@ -1,0 +1,89 @@
+{
+  "titleStart": "Generador",
+  "titleAccent": "QR Pro",
+  "sub": "Crea códigos QR para tu web, WhatsApp, WiFi o carta en varios modelos listos para imprimir.",
+  "badge": "PNG · SVG · A4",
+  "typesTitle": "1. ¿Para qué es tu QR?",
+  "types": {
+    "web": { "label": "Web / Carta", "urlLbl": "Enlace de tu web, menú o catálogo *", "urlPh": "https://mi-negocio.com/carta" },
+    "wa": { "label": "WhatsApp", "telLbl": "Número WhatsApp (con código país) *", "telPh": "51999888777", "msgLbl": "Mensaje prellenado", "msgPh": "Hola, quiero hacer un pedido..." },
+    "wifi": { "label": "WiFi Local", "ssidLbl": "Nombre de la red WiFi (SSID) *", "ssidPh": "WiFi_MiNegocio", "passLbl": "Contraseña WiFi", "passPh": "ClaveSegura2026", "secLbl": "Seguridad" },
+    "maps": { "label": "Maps / Redes", "urlLbl": "Link de Google Maps, Instagram o TikTok *", "urlPh": "https://maps.google.com/?q=..." },
+    "texto": { "label": "Texto / Cupón", "txtLbl": "Texto, clave o cupón de descuento *", "txtPh": "CUPON15: 15% de descuento hoy" }
+  },
+  "designTitle": "2. Personaliza tu Modelo",
+  "tiers": {
+    "normal": "Normal",
+    "pro": "Pro",
+    "vip": "VIP"
+  },
+  "bizTitleLbl": "Título en el cartel",
+  "bizTitlePh": "Ej. Café Central · Carta Digital",
+  "bizSubLbl": "Texto / Llamado a la acción",
+  "bizSubPh": "Ej. Escanea con tu cámara",
+  "modelLbl": "Modelo visual",
+  "models": {
+    "minimal": "Clásico",
+    "card": "Tarjeta Pro",
+    "poster": "Cartel Mesa",
+    "a4": "Hoja A4 (4x)"
+  },
+  "colorLbl": "Color del QR",
+  "customColorLbl": "Personalizado",
+  "colors": {
+    "negro": "Negro",
+    "verde": "Verde NYSE",
+    "azul": "Azul",
+    "dorado": "Dorado"
+  },
+  "pro": {
+    "logoTitle": "Logo Central (Subir, Ctrl+V o Link URL)",
+    "logoUrlPh": "Pega link de imagen https://...png/webp",
+    "logoUpload": "Subir Logo",
+    "logoClear": "Quitar",
+    "logoSize": "Tamaño Logo",
+    "dotsLbl": "Estilo de puntos",
+    "dotsOpts": { "square": "Cuadrado", "rounded": "Suave", "dots": "Puntos" },
+    "bgLbl": "Fondo tarjeta",
+    "bgOpts": { "light": "Blanco", "dark": "Oscuro", "transparent": "Transparente" },
+    "footerLbl": "Pie del cartel",
+    "footerPh": "Ej. @minegocio · Lima"
+  },
+  "vip": {
+    "gradLbl": "Degradado en QR",
+    "gradColor2": "Color secundario",
+    "eyesLbl": "Estilo de esquinas (Ojos)",
+    "eyesOpts": { "square": "Cuadrado", "rounded": "Redondeado", "circle": "Circular" },
+    "badgeLbl": "Etiqueta superior (opcional)",
+    "badgePh": "Ej. WIFI GRATIS · OFERTA",
+    "scaleLbl": "Calidad",
+    "scaleOpts": { "1": "HD (1x)", "2": "Full HD (2x)", "3": "4K (3x)" }
+  },
+  "previewTitle": "Vista Previa en Vivo",
+  "dlPng": "Descargar PNG",
+  "dlSvg": "Descargar SVG",
+  "printBtn": "Imprimir",
+  "copyData": "Copiar Texto QR",
+  "copiedMsg": "¡Contenido QR copiado!",
+  "defaultTitle": "Mi Negocio",
+  "defaultSub": "Escanea con tu cámara",
+  "defaultFooter": "negocio.seowii.com",
+  "presetsTitle": "Estilos Rápidos (1 Clic)",
+  "presets": {
+    "carta": { "label": "Carta Restaurante", "title": "Nuestra Carta", "sub": "Escanea el menú", "badge": "MENÚ DIGITAL" },
+    "wifi": { "label": "WiFi Invitados", "title": "WiFi Gratis", "sub": "Conéctate al instante", "badge": "WIFI LOCAL" },
+    "wa": { "label": "WhatsApp Pedidos", "title": "Pide por WhatsApp", "sub": "Atención rápida", "badge": "DELIVERY" },
+    "vip": { "label": "Oscuro VIP", "title": "Acceso VIP", "sub": "Escanea aquí", "badge": "EXCLUSIVO" },
+    "maps": { "label": "Ubicación Maps", "title": "Cómo Llegar", "sub": "Abre Google Maps", "badge": "UBICACIÓN" },
+    "cupon": { "label": "Cupón Promo", "title": "10% Descuento", "sub": "Muestra en caja", "badge": "PROMO HOY" },
+    "redes": { "label": "Redes Sociales", "title": "Síguenos", "sub": "Instagram y TikTok", "badge": "SÍGUENOS" },
+    "a4": { "label": "Hoja A4 (4x)", "title": "Mi Negocio", "sub": "Escanea con tu cámara", "badge": "IMPRIMIR A4" },
+    "minimal": { "label": "Clásico Negro", "title": "Mi Negocio", "sub": "Escanea aquí", "badge": "" }
+  },
+  "scanTipsTitle": "Checklist de Escaneo 100%",
+  "scanTips": [
+    "Si subes logo central, mantén tamaño entre 18% y 24% para lectura instantánea.",
+    "En impresiones A4 o carteles de mesa usa Calidad Full HD (2x) o Ultra 4K.",
+    "Prueba siempre tu QR con la cámara del celular antes de mandar a imprenta."
+  ]
+}

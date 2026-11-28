@@ -1,8 +1,8 @@
 {
   "nav": {
-    "inicio": { "label": "Inicio", "sub": "Universo Web" },
-    "catalogo": { "label": "Catálogo", "sub": "Diseños & Rubros" },
-    "cotizar": { "label": "Cotizar", "sub": "Tu Proyecto" }
+    "inicio": { "label": "General", "sub": "Calculadoras" },
+    "qr": { "label": "Generar QR", "sub": "Web, WiFi & WA" },
+    "yape": { "label": "QR Yape", "sub": "Carteles A4" }
   },
   "util": {
     "temaLuz": "Tema Noche",

@@ -1,8 +1,8 @@
 {
   "nav": {
-    "inicio": { "label": "Home", "sub": "Web Universe" },
-    "catalogo": { "label": "Catalog", "sub": "Designs & Niches" },
-    "cotizar": { "label": "Quote", "sub": "Your Project" }
+    "inicio": { "label": "General", "sub": "Calculators" },
+    "qr": { "label": "QR Studio", "sub": "Web, WiFi & WA" },
+    "yape": { "label": "Yape QR", "sub": "A4 Posters" }
   },
   "util": {
     "temaLuz": "Dark Mode",
