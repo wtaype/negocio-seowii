@@ -1,0 +1,249 @@
+---
+// src/feature/yape/YapePage.astro
+import './yape.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const wallets = [
+  { id: 'yape', ico: 'fa-solid fa-mobile-screen-button' },
+  { id: 'plin', ico: 'fa-solid fa-bolt' },
+  { id: 'dual', ico: 'fa-solid fa-layer-group' },
+  { id: 'negocio', ico: 'fa-solid fa-store' }
+];
+
+const modelos = [
+  { id: 'poster', ico: 'fa-solid fa-store' },
+  { id: 'card', ico: 'fa-regular fa-id-card' },
+  { id: 'delivery', ico: 'fa-solid fa-motorcycle' },
+  { id: 'a4', ico: 'fa-solid fa-print' }
+];
+
+const presets = [
+  { id: 'yape', ico: 'fa-solid fa-mobile-screen-button' },
+  { id: 'plin', ico: 'fa-solid fa-bolt' },
+  { id: 'dual', ico: 'fa-solid fa-layer-group' },
+  { id: 'poster', ico: 'fa-solid fa-store' },
+  { id: 'delivery', ico: 'fa-solid fa-motorcycle' },
+  { id: 'a4', ico: 'fa-solid fa-print' },
+  { id: 'vip', ico: 'fa-solid fa-crown' },
+  { id: 'promo', ico: 'fa-solid fa-tag' },
+  { id: 'negocio', ico: 'fa-solid fa-circle-check' }
+];
+
+const i18nPayload = JSON.stringify({
+  copiedMsg: t.copiedMsg,
+  defaultOwner: t.defaultOwner,
+  defaultPhone: t.defaultPhone,
+  defaultMsg: t.defaultMsg,
+  defaultBadge: t.defaultBadge,
+  steps: t.steps,
+  presets: t.presets
+});
+---
+
+<section class="ng-yp-wrap" id="dvYapeView" data-i18n-yp={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-wallet"></i></span>
+        <div>
+          <h1 class="ng-yp-title">
+            {t.titleStart} <span class="ng-yp-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="ng-yp-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="ng-yp-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="ng-yp-grid">
+    {/* Columna Izquierda: Billetera, Subida QR y Personalización */}
+    <article class="dv-card ng-yp-config">
+      <h2 class="ng-yp-h2">{t.walletTitle}</h2>
+      <div class="ng-yp-tabs">
+        {wallets.map((w, idx) => (
+          <button
+            type="button"
+            class={`dv-btn dv-btn-sm ng-yp-tab ${idx === 0 ? 'is-active' : ''}`}
+            data-yp-wallet={w.id}
+          >
+            <i class={w.ico}></i>
+            <span>{t.wallets[w.id]}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="ng-yp-field">
+        <span>{t.qrImgTitle}</span>
+        <div class="ng-yp-logo-row">
+          <input type="url" id="ypQrUrl" class="dv-input" placeholder={t.qrImgPh} />
+          <input type="file" id="ypQrFile" accept="image/*" hidden />
+          <button type="button" class="dv-btn dv-btn-sm" id="ypQrPick">
+            <i class="fa-solid fa-upload"></i>
+            <span>{t.qrUpload}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="ypQrClear">
+            <i class="fa-solid fa-xmark"></i>
+            <span>{t.qrClear}</span>
+          </button>
+        </div>
+        <p class="ng-yp-hint"><i class="fa-regular fa-lightbulb"></i> {t.qrHint}</p>
+      </div>
+
+      <div class="ng-yp-field">
+        <span>{t.qrZoom}: <strong id="ypZoomVal">100%</strong></span>
+        <input type="range" id="ypZoom" class="ng-yp-range" min="100" max="185" value="100" />
+      </div>
+
+      <hr class="ng-yp-sep" />
+
+      <h2 class="ng-yp-h2">{t.dataTitle}</h2>
+      <div class="ng-yp-row-2">
+        <label class="ng-yp-field">
+          <span>{t.ownerLbl}</span>
+          <input type="text" id="ypOwner" class="dv-input" value={t.defaultOwner} placeholder={t.ownerPh} />
+        </label>
+        <label class="ng-yp-field">
+          <span>{t.phoneLbl}</span>
+          <input type="text" id="ypPhone" class="dv-input" value={t.defaultPhone} placeholder={t.phonePh} />
+        </label>
+      </div>
+
+      <div class="ng-yp-row-2">
+        <label class="ng-yp-field">
+          <span>{t.badgeLbl}</span>
+          <input type="text" id="ypBadge" class="dv-input" value={t.defaultBadge} placeholder={t.badgePh} />
+        </label>
+        <label class="ng-yp-field">
+          <span>{t.amountLbl}</span>
+          <input type="text" id="ypAmount" class="dv-input" placeholder={t.amountPh} />
+        </label>
+      </div>
+
+      <label class="ng-yp-field">
+        <span>{t.msgLbl}</span>
+        <input type="text" id="ypMsg" class="dv-input" value={t.defaultMsg} placeholder={t.msgPh} />
+      </label>
+
+      <div class="ng-yp-field">
+        <span>{t.modelsTitle}</span>
+        <div class="ng-yp-tabs">
+          {modelos.map((m, idx) => (
+            <button
+              type="button"
+              class={`dv-btn dv-btn-sm ng-yp-tab ${idx === 0 ? 'is-active' : ''}`}
+              data-yp-model={m.id}
+            >
+              <i class={m.ico}></i>
+              <span>{t.models[m.id]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-yp-row-2">
+        <div class="ng-yp-field">
+          <span>{t.bgLbl}</span>
+          <div class="ng-yp-mini-pills">
+            {(['light', 'brand', 'dark'] as const).map((bg, i) => (
+              <button type="button" class={`ng-yp-mini-btn ${i === 0 ? 'is-active' : ''}`} data-yp-bg={bg}>
+                {t.bgOpts[bg]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="ng-yp-field">
+          <span>&nbsp;</span>
+          <label class="ng-yp-check">
+            <input type="checkbox" id="ypShowPhone" checked />
+            <span>{t.showPhoneLbl}</span>
+          </label>
+          <label class="ng-yp-check">
+            <input type="checkbox" id="ypShowSteps" checked />
+            <span>{t.showStepsLbl}</span>
+          </label>
+        </div>
+      </div>
+    </article>
+
+    {/* Columna Derecha: Vista Previa + Estilos Rápidos + Seguridad */}
+    <div class="ng-yp-right-col">
+      <article class="dv-card ng-yp-preview-card">
+        <div class="dv-card-head">
+          <h2 class="ng-yp-h2"><i class="fa-solid fa-eye"></i> {t.previewTitle}</h2>
+          <button type="button" class="dv-btn dv-btn-sm" id="ypCopyBtn">
+            <i class="fa-regular fa-copy"></i>
+            <span>{t.copyData}</span>
+          </button>
+        </div>
+
+        <div class="ng-yp-stage">
+          <canvas id="ypCanvas" class="ng-yp-canvas"></canvas>
+        </div>
+
+        <div class="ng-yp-export-bar">
+          <div class="ng-yp-scale-group">
+            <span class="ng-yp-scale-lbl">{t.scaleLbl}</span>
+            <div class="ng-yp-mini-pills">
+              {(['1', '2', '3'] as const).map((sc, i) => (
+                <button
+                  type="button"
+                  class={`ng-yp-mini-btn ${i === 0 ? 'is-active' : ''}`}
+                  data-yp-scale={sc}
+                  title={t.scaleOpts[sc]}
+                >
+                  {t.scaleOpts[sc]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="ng-yp-actions">
+            <button type="button" class="dv-btn dv-btn-sm ng-yp-btn-pri" id="ypDlPng">
+              <i class="fa-solid fa-download"></i>
+              <span>{t.dlPng}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="ypPrintBtn">
+              <i class="fa-solid fa-print"></i>
+              <span>{t.printBtn}</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="dv-card ng-yp-extras-card">
+        <h2 class="ng-yp-h2"><i class="fa-solid fa-wand-magic-sparkles"></i> {t.presetsTitle}</h2>
+        <div class="ng-yp-presets">
+          {presets.map((p) => (
+            <button type="button" class="dv-btn dv-btn-sm ng-yp-preset-btn" data-yp-preset={p.id}>
+              <i class={p.ico}></i>
+              <span>{t.presets[p.id].label}</span>
+            </button>
+          ))}
+        </div>
+
+        <hr class="ng-yp-sep" />
+
+        <h2 class="ng-yp-h2"><i class="fa-solid fa-shield-halved"></i> {t.tipsTitle}</h2>
+        <ul class="ng-yp-tips">
+          {(t.tips || []).map((tip: string) => (
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>{tip}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

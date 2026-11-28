@@ -1,0 +1,83 @@
+{
+  "titleStart": "QR Payment Posters",
+  "titleAccent": "Yape / Plin",
+  "sub": "Upload or paste your Yape or Plin QR code and generate print-ready HD posters for your business.",
+  "badge": "HD PNG · A4",
+  "walletTitle": "1. Choose Wallet & Upload Your QR",
+  "wallets": {
+    "yape": "Yape",
+    "plin": "Plin",
+    "dual": "Yape + Plin",
+    "negocio": "Business Green"
+  },
+  "qrImgTitle": "Your Yape / Plin QR Image (Upload, Ctrl+V or URL)",
+  "qrImgPh": "Paste image URL or press Ctrl + V",
+  "qrUpload": "Upload QR",
+  "qrClear": "Clear",
+  "qrZoom": "QR Zoom / Crop",
+  "qrHint": "Tip: You can paste a Yape/Plin screenshot with Ctrl+V and adjust the Zoom slider.",
+  "dataTitle": "2. Customize Payment Poster",
+  "ownerLbl": "Account Holder or Business Name",
+  "ownerPh": "e.g. San Martin Market",
+  "phoneLbl": "Phone Number",
+  "phonePh": "e.g. 999 888 777",
+  "msgLbl": "Note or Instruction",
+  "msgPh": "e.g. Show your receipt at checkout",
+  "badgeLbl": "Top Badge (optional)",
+  "badgePh": "e.g. PAY WITH ZERO FEES",
+  "amountLbl": "Fixed Amount S/ (optional)",
+  "amountPh": "e.g. 25.00 (leave empty for open)",
+  "modelsTitle": "Printable Visual Model",
+  "models": {
+    "poster": "Counter Poster",
+    "card": "Cashier Card",
+    "delivery": "Delivery / Table",
+    "a4": "A4 Sheet (4x)"
+  },
+  "bgLbl": "Background Style",
+  "bgOpts": {
+    "light": "White",
+    "brand": "Wallet Color",
+    "dark": "Dark VIP"
+  },
+  "showPhoneLbl": "Show large phone number",
+  "showStepsLbl": "Include 1-2-3 payment guide",
+  "previewTitle": "Live Preview",
+  "copyData": "Copy Details",
+  "copiedMsg": "Payment details copied!",
+  "scaleLbl": "Quality",
+  "scaleOpts": {
+    "1": "HD (1x)",
+    "2": "Full HD (2x)",
+    "3": "4K (3x)"
+  },
+  "dlPng": "Download PNG",
+  "printBtn": "Print",
+  "presetsTitle": "Quick Styles (1 Click)",
+  "presets": {
+    "yape": { "label": "Classic Yape", "badge": "PAY WITH YAPE", "msg": "Show your receipt at checkout" },
+    "plin": { "label": "Teal Plin", "badge": "PAY WITH PLIN", "msg": "Fast & fee-free transfer" },
+    "dual": { "label": "Yape + Plin", "badge": "YAPE & PLIN ACCEPTED", "msg": "Scan and confirm payment" },
+    "poster": { "label": "Counter Poster", "badge": "SCAN TO PAY", "msg": "Send screenshot for delivery" },
+    "delivery": { "label": "Delivery Express", "badge": "PAY ON DELIVERY", "msg": "Scan rider QR upon arrival" },
+    "a4": { "label": "A4 Sheet (4x)", "badge": "COUNTER / CASHIER", "msg": "Scan with Yape or Plin" },
+    "vip": { "label": "Dark VIP", "badge": "VIP CHECKOUT", "msg": "Thank you for your purchase" },
+    "promo": { "label": "Fixed Price", "badge": "DAILY DEAL", "msg": "Exact promo amount" },
+    "negocio": { "label": "Business Green", "badge": "DIGITAL PAY", "msg": "Fast, easy and secure" }
+  },
+  "tipsTitle": "Safe QR Payment Checklist",
+  "tips": [
+    "Always verify the real notification inside your official Yape or Plin app before handing over goods.",
+    "If you upload a full phone screenshot, use the QR Zoom slider to frame only the QR square.",
+    "For laminating or counter display, export in Full HD (2x) or use the A4 Sheet (4x) layout."
+  ],
+  "steps": [
+    "1. Open your app",
+    "2. Scan QR code",
+    "3. Confirm payment"
+  ],
+  "defaultOwner": "My Business Peru",
+  "defaultPhone": "999 888 777",
+  "defaultMsg": "Show your receipt at checkout",
+  "defaultBadge": "PAY WITH YAPE"
+}

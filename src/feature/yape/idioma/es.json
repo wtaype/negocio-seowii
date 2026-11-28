@@ -1,0 +1,83 @@
+{
+  "titleStart": "Carteles & Cobros",
+  "titleAccent": "Yape / Plin",
+  "sub": "Sube o pega tu QR de Yape o Plin y genera carteles HD listos para imprimir en tu negocio.",
+  "badge": "PNG HD · A4",
+  "walletTitle": "1. Elige tu Billetera y Sube tu QR",
+  "wallets": {
+    "yape": "Yape",
+    "plin": "Plin",
+    "dual": "Yape + Plin",
+    "negocio": "Verde Negocio"
+  },
+  "qrImgTitle": "Imagen de tu QR Yape / Plin (Subir, Ctrl+V o URL)",
+  "qrImgPh": "Pega link de imagen o presiona Ctrl + V",
+  "qrUpload": "Subir QR",
+  "qrClear": "Quitar",
+  "qrZoom": "Zoom / Encuadre QR",
+  "qrHint": "Tip: Puedes pegar una captura de pantalla de Yape/Plin con Ctrl+V y ajustar el Zoom.",
+  "dataTitle": "2. Personaliza tu Cartel de Cobro",
+  "ownerLbl": "Titular o Nombre del Negocio",
+  "ownerPh": "Ej. Bodega San Martín",
+  "phoneLbl": "Número de celular",
+  "phonePh": "Ej. 999 888 777",
+  "msgLbl": "Mensaje o instrucción",
+  "msgPh": "Ej. Muestra tu constancia al pagar",
+  "badgeLbl": "Etiqueta superior (opcional)",
+  "badgePh": "Ej. PAGA SIN COMISIÓN",
+  "amountLbl": "Monto fijo S/ (opcional)",
+  "amountPh": "Ej. 25.00 (dejar vacío si es libre)",
+  "modelsTitle": "Modelo visual imprimible",
+  "models": {
+    "poster": "Cartel Mostrador",
+    "card": "Tarjeta Caja",
+    "delivery": "Delivery / Mesa",
+    "a4": "Hoja A4 (4x)"
+  },
+  "bgLbl": "Estilo de fondo",
+  "bgOpts": {
+    "light": "Blanco",
+    "brand": "Color Billetera",
+    "dark": "Oscuro VIP"
+  },
+  "showPhoneLbl": "Mostrar celular en grande",
+  "showStepsLbl": "Incluir guía 1-2-3 de pago",
+  "previewTitle": "Vista Previa en Vivo",
+  "copyData": "Copiar Datos",
+  "copiedMsg": "¡Datos de cobro copiados!",
+  "scaleLbl": "Calidad",
+  "scaleOpts": {
+    "1": "HD (1x)",
+    "2": "Full HD (2x)",
+    "3": "4K (3x)"
+  },
+  "dlPng": "Descargar PNG",
+  "printBtn": "Imprimir",
+  "presetsTitle": "Estilos Rápidos (1 Clic)",
+  "presets": {
+    "yape": { "label": "Yape Clásico", "badge": "YAPEA AQUÍ", "msg": "Muestra tu constancia en caja" },
+    "plin": { "label": "Plin Turquesa", "badge": "PLINEA AQUÍ", "msg": "Pago rápido y sin comisión" },
+    "dual": { "label": "Yape + Plin", "badge": "ACEPTAMOS YAPE Y PLIN", "msg": "Escanea y confirma tu pago" },
+    "poster": { "label": "Cartel Mostrador", "badge": "PAGA CON QR", "msg": "Envía captura si es delivery" },
+    "delivery": { "label": "Delivery Express", "badge": "PAGO CONTRAENTREGA", "msg": "Yapea al repartidor al recibir" },
+    "a4": { "label": "Hoja A4 (4x)", "badge": "CAJA / MOSTRADOR", "msg": "Escanea con Yape o Plin" },
+    "vip": { "label": "Oscuro VIP", "badge": "ATENCIÓN VIP", "msg": "Gracias por tu preferencia" },
+    "promo": { "label": "Precio Fijo", "badge": "OFERTA DEL DÍA", "msg": "Monto exacto de la promo" },
+    "negocio": { "label": "Verde Negocio", "badge": "PAGO DIGITAL", "msg": "Rápido, fácil y seguro" }
+  },
+  "tipsTitle": "Seguridad al Cobrar con QR",
+  "tips": [
+    "Verifica siempre la notificación real dentro de tu app Yape o Plin antes de entregar el pedido.",
+    "Si subes una captura completa del celular, usa el slider Zoom QR para centrar solo el código.",
+    "Para plastificar o pegar en mostrador, descarga en Full HD (2x) o usa el modelo Hoja A4 (4x)."
+  ],
+  "steps": [
+    "1. Abre tu app",
+    "2. Escanea el QR",
+    "3. Confirma el pago"
+  ],
+  "defaultOwner": "Mi Negocio Perú",
+  "defaultPhone": "999 888 777",
+  "defaultMsg": "Muestra tu constancia al pagar",
+  "defaultBadge": "YAPEA AQUÍ"
+}

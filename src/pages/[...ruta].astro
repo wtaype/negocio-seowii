@@ -4,6 +4,7 @@
 import Principal from '@layouts/Principal.astro';
 import GeneralPage from '@feature/general/GeneralPage.astro';
 import QrPage from '@feature/qr/QrPage.astro';
+import YapePage from '@feature/yape/YapePage.astro';
 import { app, slogan } from '@wii';
 import { LISTA_IDIOMAS, buildRuta, getCoreLang, type Idioma } from '@idioma';
 
@@ -24,7 +25,8 @@ export function getStaticPaths() {
 
 const PAGES: Record<string, any> = {
   inicio: GeneralPage,
-  qr: QrPage
+  qr: QrPage,
+  yape: YapePage
 };
 
 const { idioma, modulo } = Astro.props;
